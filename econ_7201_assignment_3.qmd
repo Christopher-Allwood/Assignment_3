@@ -59,15 +59,15 @@ Answer each question clearly and concisely. Write equations using LaTeX where ap
 
 The Potential Outcomes Framework is a statistical inferencing method that is used by researches to understand the effects of a treatment on a group. It is used to understand the treatment states of the outcome and the counterfactual outcome of the state.
 
-$Y_i(1)$ is the result from a statistical observance that represents an outcome when the treatment being studied was actually administered in that specific outcome. It represents the actual outcome in that instance when the treatment was administered.
+$Y_i(1)$ is the result from a statistical observance that represents an outcome when the treatment being studied was actually administered in that specific outcome. It represents the actual outcome in that instance when the treatment was administered. This is a hypothetical result that is not directly observable.
 
-$Y_i(0)$ is the result from the statistical observance that represents an outcome when the treatment was not administered.
+$Y_i(0)$ is the result from the statistical observance that represents an outcome when the treatment was not administered.This is also a hypothetical result that is not directly observable.
 
 $D_i$ is a dummy variable, assigned binary values during a study, usually 0 or 1. One of the values is assigned to a outcome in the study if the treatment was indeed administered, while the other is assigned if the treatment was not administered.
 
 2. (**5 pts**) State and explain the **Stable Unit Treatment Value Assumption (SUTVA)**. Why is this assumption critical for causal inference?
 
-SUTVA is the assumption that the potential outcome of any variable does not change as a result of any other outcome from any other variable. It assumes two scenarios: 1. No interference - In this case, the outcome observed from one potential outcome of a scenario does not affect nor influence the outcome of any other potential outcomes. 2. Consistency: This assumes there is uniformity in how the treatment is being administered and the treatments are well defined across groups within the sample and no other variation exists within the study.The SUTVA assumption is critical to causal inference as it proves the integrity of the study being performed. In this, appropriate inferences can be reached as it shows that the study was administered fair across the samples.
+SUTVA is an important assumption to the potential outcomes framework It allows observed outcomes from a study can be directly linked to the treatment from the study. It assumes two scenarios: 1. No interference: In this case, the outcome observed from one potential outcome of a scenario does not affect nor influence the outcome of any other potential outcomes. 2. Consistency: This assumes there is uniformity in how the treatment is being administered and the treatments are well defined across groups within the sample and no other variation exists within the study.The SUTVA assumption is critical to causal inference as it proves the integrity of the study being performed. In this, appropriate inferences can be reached as it shows that the study was administered fair across the samples.
 
 3. (**5 pts**) What is the **Conditional Independence Assumption (CIA)**?  Write it formally and explain its meaning in words. 
 
@@ -75,7 +75,7 @@ The Conditional Independence Assumption states that one event happeneing does no
 
 4. (**5 pts**) Describe the **Overlap (Common Support)** condition and its practical importance.
 
-This is an important feature in Propensity Score Matching and necessary to infer causal effects. It ensures that there is a positive chance of being a participant or non-participant within a study which allows for equality in the treated versus the control groups.
+This is an important feature in Propensity Score Matching and necessary to infer causal effects. It ensures that there is a positive chance of being a participant or non-participant (treatment or control groups) within a study which allows for equality in the treated versus the control groups.
 
 5. (**5 pts**) Explain why the **Average Treatment Effect on the Treated (ATT)** may differ from the **Average Treatment Effect (ATE)**.
 
@@ -88,7 +88,37 @@ The Average Treatment Effect on the Treated is the overall average effect of the
 $$
 E[Y_i(1)|D_i=1] - E[Y_i(0)|D_i=0] = ATE
 $$
+$$
+E[Y_i|D_i=1] - E[Y_i|D_i=0] = E[Y_i(1)|D_i=1] - E[Y_i(0)|D_i=1] 
++
+E[Y_i(0)|D_i=1] - E[Y_i(0)|D_i=0]
+
+The term: E[Y_i(1)|D_i=1] - E[Y_i(0)|D_i=1] represents the Averate Treatment Effect on the Treated (ATT) while,
+The term: E[Y_i(0)|D_i=1] - E[Y_i(0)|D_i=0] represents the Selection Bias
+
+The ATT is further written as: E[Y_i(1) - Y_i(0) | D_i = 1]
+
+The function is now written as:
+E[Y_i|D_i=1] - E[Y_i|D_i=0] = E[Y_i(1) - Y_i(0) | D_i = 1] + E[Y_i(0)|D_i=1] - E[Y_i(0)|D_i=0]
+
+While the Average Treatment Effect is represented by: 
+E[Y_i(1) - Y_i(0) | D_i = 1] + E[Y_i(0)|D_i=1] - E[Y_i(0)|D_i=0]
+
+Proving that 
+E[Y_i(1)|D_i=1] - E[Y_i(0)|D_i=0] = ATE
+
+$$
+
 Explain why randomization justifies this equality.
+
+From Randomization, the we get the following:
+E[Y_i|D_i=1] - E[Y_i|D_i=0] = E[Y_i(1)|D_i=1] - E[Y_i(0)|D_i=0] 
+= E[Y_i(1)|D_i=1] - E[Y_i(1)|D_i=0] 
+= E[Y_i(1) - Y_i(0) | D_i = 1]
+= E[Y_i(1)-Y_i(0)]
+
+Showing that with Randomization, the Selection Bias is removed.
+
 
 2. (**10 pts**) Suppose treatment depends on observed covariates $ X_i $, such that  
 $$
@@ -100,6 +130,31 @@ Derive an expression for $ATE$ using the **law of iterated expectations**, and i
 $$
 E[Y_i|D_i=1] - E[Y_i|D_i=0] = ATE + \text{Selection Bias}.
 $$
+As stated before, the ATT = E[\Y_i(1)|\D_i=1] - E[\Y_i(0)|\D_i=1] 
+which is further simplified to ATT = E[\Y_i(1)-\Y_i(0)|\D_i=1]
+However we only see the observed differences in averages for both groups:
+E[\Y_i|\D_i=1] - E[\Y_i|\D_i=0] 
+Now toggling Y_i=0 between treatment assignment and no treatment assignment i.e. \D_i=1 and \D_I=0, we get:
+E[\Y_i|\D_i=1] - E[\Y_i|\D_i=0] = E[\Y_i(1)-\Y_i(0)|\D_i=1] + E[\Y_i(0)|\D_i=1]+\Y_i(0)|\D_i=0]
+Breaking down the equation above, E[\Y_i(1)-\Y_i(0)|\D_i=1] is what we see, the Average Treatment Effect on the Treated (ATT), while E[\Y_i(0)|\D_i=1]+\Y_i(0)|\D_i=0] represents the results we could only have observed if were were able to see the counterfactual results on treatment statuses, in other words, the Selection Bias.
+By controlling for the covariates comprised of the vector labelled as X, the Conditional Independence Assumption (CIA) we assume that \Y_i(1), \Y_i(0) II \D_i|X.
+For the CIA to hold, the Selection bias must be defined as:E[\Y_i(0)|X,\D_i=1]=\Y_i(0)|X,\D_i=0], which shows that both groups are in fact statistically equal. The equality is broken down as follows:
+E[\Y_i(0)|X,\D_i=1]=\Y_i(0)|X,\D_i=0]
+E[\Y_i(0)|X,\D_i=1] - \Y_i(0)|X,\D_i=0] = 0
+0 = 0
+Which results in 0
+If the CIA does not hold, then the Selection Bias is as follows:
+E[\Y_i(0)|X,\D_i=1] \neq\ \Y_i(0)|X,\D_i=0]
+Which can be broken down as follows:
+E[\Y_i(0)|X,\D_i=1] \neq\ \Y_i(0)|X,\D_i=0]
+E[\Y_i(0)|X,\D_i=1] - \Y_i(0)|X,\D_i=0] \neq\ 0
+? \neq\ 0
+This results shows that in the case where the CIA does not hold, the Selection Bias is not removed, which shows that the treated and control groups are systematically different and the groups differ in potential outcomes.
+
+
+
+
+
 
 # Applied Exercise in R (30 points)
 
