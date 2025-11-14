@@ -2,8 +2,8 @@
 title: |
   | Name: Christopher Alwood
   | Student ID: 3174698
-  
-  
+  |
+  |
   | ECON 7201
   | Applied Econometrics
 subtitle: "Assignment 3"
@@ -21,7 +21,7 @@ format:
         }
         \pagestyle{style2}
 execute: 
-  eval: false
+  eval: true
   echo: true
 ---
 
@@ -61,29 +61,40 @@ Answer each question clearly and concisely. Write equations using LaTeX where ap
 
 1. (**5 pts**) Define the *potential outcomes framework*. Clearly explain what is meant by $Y_i(1)$, $Y_i(0)$, and $D_i$.
 
-The Potential Outcomes Framework is a statistical inferencing method that is used by researches to understand the effects of a treatment on a group. It is used to understand the treatment states of the outcome and the counterfactual outcome of the state.
 
-$Y_i(1)$ is the result from a statistical observance that represents an outcome when the treatment being studied was actually administered in that specific outcome. It represents the actual outcome in that instance when the treatment was administered. This is a hypothetical result that is not directly observable.
+The Potential Outcomes Framework is a statistical inferencing method that is used by researches to understand the effects of a treatment on a group. It is used to understand the treatment states of the outcome and the counterfactual outcome of the state on individuals.
 
-$Y_i(0)$ is the result from the statistical observance that represents an outcome when the treatment was not administered.This is also a hypothetical result that is not directly observable.
 
-$D_i$ is a dummy variable, assigned binary values during a study, usually 0 or 1. One of the values is assigned to a outcome in the study if the treatment was indeed administered, while the other is assigned if the treatment was not administered.
+$Y_i(1)$ is the result from a statistical observance that represents an outcome when the treatment being studied was actually administered in that specific outcome. It represents the actual outcome in that instance when the treatment was administered and the recipient has received the treatment. This is a hypothetical result that is not directly observable and only represents part of the potential outcome for the study.
+
+$Y_i(0)$ is the result from the statistical observance that represents an outcome when the treatment was not administered and the recipient did not receive the treatment.This is also a hypothetical result that is not directly observable and represents the other part of the potential outcomes framework.
+
+$D_i$ is a dummy variable, assigned binary values during a study, usually 0 or 1. One of the values is assigned to a outcome in the study if the treatment was indeed administered, while the other is assigned if the treatment was not administered. The assignment is normally $D_i=1$ when the individual has receied the treatment and is considered treated, while $D_i=0$ when the individual has not received the treatment within the study.
+
 
 2. (**5 pts**) State and explain the **Stable Unit Treatment Value Assumption (SUTVA)**. Why is this assumption critical for causal inference?
 
-SUTVA is an important assumption to the potential outcomes framework It allows observed outcomes from a study can be directly linked to the treatment from the study. It assumes two scenarios: 1. No interference: In this case, the outcome observed from one potential outcome of a scenario does not affect nor influence the outcome of any other potential outcomes. 2. Consistency: This assumes there is uniformity in how the treatment is being administered and the treatments are well defined across groups within the sample and no other variation exists within the study.The SUTVA assumption is critical to causal inference as it proves the integrity of the study being performed. In this, appropriate inferences can be reached as it shows that the study was administered fair across the samples.
+
+SUTVA is an important assumption to the potential outcomes framework It allows observed outcomes from a study can be directly linked to the treatment from the study. It assumes two scenarios: 1. No interference: In this case, the outcome observed from one potential outcome of a scenario does not affect nor influence the outcome of any other potential outcomes. 2. Consistency: This assumes there is uniformity in how the treatment is being administered and the treatments are well defined across groups within the sample and no other variation exists within the study.The SUTVA assumption is critical to causal inference as it proves the integrity of the study being performed. In this, appropriate inferences can be reached as it shows that the study was administered fair across the samples. 
+
 
 3. (**5 pts**) What is the **Conditional Independence Assumption (CIA)**?  Write it formally and explain its meaning in words. 
 
-The Conditional Independence Assumption states that one event happeneing does not affect notr interfere with the probability of another event happening within the study. The formula for CIA is $\{ Y_0i,Y_1i II C_i|X_i\}$ Where $C_i$ represents a dummy variable assigned binary values $0 and 1$ if the erson went to college or not and $X_i$ is avector of attributes describing an individual's innate ability before the individual was assumed to have gone to college or not. The function states that the potential outcomes of $Y_oi$ and $Y_1i$ is independent of the schooling variable when conditioned on the vector of attributes for ability.
+
+The Conditional Independence Assumption states that one event happening does not affect nor interfere with the probability of another event happening within the study. The formula for CIA is $[Y_0i,Y_1i \perp C_i|X_i]$ Where $C_i$ represents a dummy variable assigned binary values 0 and 1 if the erson went to college or not and $X_i$ is a vector of attributes describing an individual's innate ability before the individual was assumed to have gone to college or not. The function states that the potential outcomes of $Y_i(0)$ and $Y_i(1)$ is independent of the schooling variable when conditioned on the vector of attributes for ability.
+
 
 4. (**5 pts**) Describe the **Overlap (Common Support)** condition and its practical importance.
 
-This is an important feature in Propensity Score Matching and necessary to infer causal effects. It ensures that there is a positive chance of being a participant or non-participant (treatment or control groups) within a study which allows for equality in the treated versus the control groups.
+
+This is an important feature in needed to infer causal effects for many matching scenarios in econometric analysis. It ensures that there is a positive chance of being a participant or non-participant (treatment or control groups) within a study which allows for similarity in characteristics in the treated versus the control groups.
+
 
 5. (**5 pts**) Explain why the **Average Treatment Effect on the Treated (ATT)** may differ from the **Average Treatment Effect (ATE)**.
 
+
 The Average Treatment Effect on the Treated is the overall average effect of the treatment on the individuals that were actually treated within a study, while the Average Treatment Effect is the average effect of the treatment on population within a study whether the individual was considered to be treated or not.It is calculated by taking the average of the differences on outcomes for individuals within the sample. The two may differ if there is evidence of selection bias within the groups, in this the groups were not randomly assigned and statistical differences are evident between the groups.
+
 
 
 # Identifying Causal Effects (25 points)
@@ -92,34 +103,37 @@ The Average Treatment Effect on the Treated is the overall average effect of the
 $$
 E[Y_i(1)|D_i=1] - E[Y_i(0)|D_i=0] = ATE
 $$
-$$
-E[Y_i|D_i=1] - E[Y_i|D_i=0] = E[Y_i(1)|D_i=1] - E[Y_i(0)|D_i=1] 
+
+
+$$E[Y_i|D_i =1] - E[Y_i|D_i =0] = E[Y_i(1)|D_i =1] - E[Y_i(0)|D_i =1] 
 +
-E[Y_i(0)|D_i=1] - E[Y_i(0)|D_i=0]
+E[Y_i(0)|D_i=1] - E[Y_i(0)|D_i=0]$$
 
-The term: E[Y_i(1)|D_i=1] - E[Y_i(0)|D_i=1] represents the Averate Treatment Effect on the Treated (ATT) while,
-The term: E[Y_i(0)|D_i=1] - E[Y_i(0)|D_i=0] represents the Selection Bias
+The term: $E[Y_i(1)|D_i =1] - E[Y_i(0)|D_i =1]$ represents the Average Treatment Effect on the Treated (ATT) while,
+The term: $E[Y_i(0)|D_i =1] - E[Y_i(0)|D_i =0]$ represents the Selection Bias
 
-The ATT is further written as: E[Y_i(1) - Y_i(0) | D_i = 1]
+The ATT is further written as: $E[Y_i(1) - Y_i(0) | D_i = 1]$
 
 The function is now written as:
-E[Y_i|D_i=1] - E[Y_i|D_i=0] = E[Y_i(1) - Y_i(0) | D_i = 1] + E[Y_i(0)|D_i=1] - E[Y_i(0)|D_i=0]
+$$E[Y_i|D_i =1] - E[Y_i|D_i =0] = E[Y_i(1) - Y_i(0) | D_i = 1] + E[Y_i(0)|D_i =1] - E[Y_i(0)|D_i=0]$$
 
 While the Average Treatment Effect is represented by: 
-E[Y_i(1) - Y_i(0) | D_i = 1] + E[Y_i(0)|D_i=1] - E[Y_i(0)|D_i=0]
+$$E[Y_i(1) - Y_i(0) | D_i = 1] + E[Y_i(0)|D_i =1] - E[Y_i(0)|D_i =0]$$
 
 Proving that 
-E[Y_i(1)|D_i=1] - E[Y_i(0)|D_i=0] = ATE
+$$E[Y_i(1)|D_i=1] - E[Y_i(0)|D_i=0] = ATE$$
 
-$$
+
 
 Explain why randomization justifies this equality.
 
+
 From Randomization, the we get the following:
-E[Y_i|D_i=1] - E[Y_i|D_i=0] = E[Y_i(1)|D_i=1] - E[Y_i(0)|D_i=0] 
-= E[Y_i(1)|D_i=1] - E[Y_i(1)|D_i=0] 
-= E[Y_i(1) - Y_i(0) | D_i = 1]
-= E[Y_i(1)-Y_i(0)]
+$$E[Y_i|D_i =1] - E[Y_i|D_i =0] = E[Y_i(1)|D_i =1] - E[Y_i(0)|D_i =0] $$
+$$= E[Y_i(1)|D_i =1] - E[Y_i(1)|D_i =0] $$
+$$= E[Y_i(1) - Y_i(0) | D_i = 1]$$
+$$= E[Y_i(1)-Y_i(0)]$$
+
 
 Showing that with Randomization, the Selection Bias is removed.
 
@@ -130,30 +144,48 @@ $$
 $$
 Derive an expression for $ATE$ using the **law of iterated expectations**, and interpret it.
 
+$$
+ATE = E[Y_i(1) - Y_i(0)]$$
+With the law of iterated expectation while condioning on the coviates in the vector X, the function now becomes:
+$$ATE = E[E(Y_i(1)-Y_i(0)| D_i)]$$
+$$ATE = E[E(Y_i(1)|X) - E(Y_i(0)|X)]$$
+With
+$$E[Y_i(1)|X] = E[Y_i|X, D=1]$$
+$$E[Y_i(0)|X] = E[Y_i|X, D=0]$$
+$$ATE = E[E(Y_i|X,D=1)-E(Y_i|X, D=0)]$$
+
+Interpreting the results:
+$E(Y_i|X,D=1)$ represents the average of the potential outcome for the treated "$E(Y_i|X,D=1)$", while $E(Y_i|X, D=0)$ represents the average of the potential outcome for the untreated "$E(Y_i|X, D=0)$". Together they represents the following: $$E{Y_i(1)-Y_i(0)} - E[Y_i(0)|D_i=1]-E[Y_i(0)|D_i=0]$$.
+The portion of the equation: "$E{Y_i(1)-Y_i(0)}$" represents the Average Treatment Effect (ATE) while $$E[Y_i(0)|D_i=1]-E[Y_i(0)|D_i=0]$$ represents the Selection Bias with the treatment variable "$ D_i$ "toggled on and off.
+
+
+
 3. (**10 pts**) Explain how *selection bias* arises if the CIA fails. Use the decomposition:
 $$
 E[Y_i|D_i=1] - E[Y_i|D_i=0] = ATE + \text{Selection Bias}.
 $$
-As stated before, the ATT = E[\Y_i(1)|\D_i=1] - E[\Y_i(0)|\D_i=1] 
-which is further simplified to ATT = E[\Y_i(1)-\Y_i(0)|\D_i=1]
+
+
+As stated before, the $ATT = E[Y_i(1)|D_i=1] - E[Y_i(0)|D_i=1] $
+which is further simplified to $ATT = E[Y_i(1)-Y_i(0)|D_i=1]$
 However we only see the observed differences in averages for both groups:
-E[\Y_i|\D_i=1] - E[\Y_i|\D_i=0] 
-Now toggling Y_i=0 between treatment assignment and no treatment assignment i.e. \D_i=1 and \D_I=0, we get:
-E[\Y_i|\D_i=1] - E[\Y_i|\D_i=0] = E[\Y_i(1)-\Y_i(0)|\D_i=1] + E[\Y_i(0)|\D_i=1]+\Y_i(0)|\D_i=0]
-Breaking down the equation above, E[\Y_i(1)-\Y_i(0)|\D_i=1] is what we see, the Average Treatment Effect on the Treated (ATT), while E[\Y_i(0)|\D_i=1]+\Y_i(0)|\D_i=0] represents the results we could only have observed if were were able to see the counterfactual results on treatment statuses, in other words, the Selection Bias.
-By controlling for the covariates comprised of the vector labelled as X, the Conditional Independence Assumption (CIA) we assume that \Y_i(1), \Y_i(0) II \D_i|X.
-For the CIA to hold, the Selection bias must be defined as:E[\Y_i(0)|X,\D_i=1]=\Y_i(0)|X,\D_i=0], which shows that both groups are in fact statistically equal. The equality is broken down as follows:
-E[\Y_i(0)|X,\D_i=1]=\Y_i(0)|X,\D_i=0]
-E[\Y_i(0)|X,\D_i=1] - \Y_i(0)|X,\D_i=0] = 0
-0 = 0
+$E[Y_i|D_i=1] - E[Y_i|D_i=0]$
+Now toggling $Y_i=0$ between treatment assignment and no treatment assignment i.e. $D_i=1$ and $D_I=0$, we get:
+$$E[Y_i|D_i=1] - E[Y_i|D_i=0] = E[Y_i(1)-Y_i(0)|D_i=1] + E[Y_i(0)|D_i=1]+E[Y_i(0)|D_i=0]$$
+Breaking down the equation above, $E[Y_i(1)-Y_i(0)|D_i=1]$ is what we see, the Average Treatment Effect on the Treated (ATT), while $E[Y_i(0)|D_i=1]+E[Y_i(0)|D_i=0]$ represents the results we could only have observed if we were able to see the counterfactual results on treatment statuses, in other words, the Selection Bias.
+By controlling for the covariates comprised of the vector labelled as X, with the Conditional Independence Assumption (CIA) we assume that $Y_i(1), Y_i(0) \perp D_i|X$.
+For the CIA to hold, the Selection bias, defined as: $E[Y_i(0)|X,D_i=1]=Y_i(0)|X,D_i=0]$, must show that both groups are in fact statistically equal. The equality is broken down as follows:
+$$E[Y_i(0)|X,D_i=1]=E[Y_i(0)|X,D_i=0]$$
+$$E[Y_i(0)|X,D_i=1] - Y_i(0)|X,D_i=0] = 0$$
+$$0 = 0$$
 Which results in 0
 If the CIA does not hold, then the Selection Bias is as follows:
-E[\Y_i(0)|X,\D_i=1] \neq\ \Y_i(0)|X,\D_i=0]
+$$E[Y_i(0)|X,D_i=1] \neq E[Y_i(0)|X,D_i=0]$$
 Which can be broken down as follows:
-E[\Y_i(0)|X,\D_i=1] \neq\ \Y_i(0)|X,\D_i=0]
-E[\Y_i(0)|X,\D_i=1] - \Y_i(0)|X,\D_i=0] \neq\ 0
-? \neq\ 0
-This results shows that in the case where the CIA does not hold, the Selection Bias is not removed, which shows that the treated and control groups are systematically different and the groups differ in potential outcomes.
+$$E[Y_i(0)|X,D_i=1] \neq E[Y_i(0)|X,D_i=0]$$
+$$E[Y_i(0)|X,D_i=1] - E[Y_i(0)|X,D_i=0] \neq 0$$
+$$? \neq 0$$
+This results shows that in the case where the CIA does not hold, the Selection Bias is not removed, which shows that the treated and control groups are systematically different and the groups differ in potential outcomes while the observed Expected difference is biased compared to the true causal effect.
 
 
 
@@ -189,12 +221,14 @@ Expected_Y1 <- mean(data$Y[data$D==1])
 Diff_Expedted <-sum(Expected_Y1-Expected_Y0)
 Diff_Expedted
 ```
-The Average Treatment effect (ATE) from the data above shows that \Y_i(1) - \Y_i(0) = 3 + 0.5X. This is interpreted as follows:
-ATE = E[\Y_i(1) - \Y_i(0) = 3 + 0.5E[X]]
- = 3 + 0.5(0)
- = 3
+
+
+The Average Treatment effect (ATE) from the data above shows that $Y_i(1) - Y_i(0) = 3 + 0.5X$. This is interpreted as follows:
+$$ATE = E[Y_i(1) - Y_i(0) = 3 + 0.5E[X]]$$
+ $$= 3 + 0.5(0)$$
+ $$= 3$$
  
-From this, we can infer that the Causal effect is 3, however we observed a difference in Menas of 3.738236. Due to the fact that treatment assignment depends on the vector X conditional when \D_i = 1 if individuals with a statistically higher valued vector of X with the residuals is greater than zero, shows that individuals with higher values of the vector X is more likely to be included within the treated groups. Additionally, we note that the vector X increases both groups, the treated group will have a higher result even without being treated. From these results, we can see that the Difference in outcomes between the treated and untreated groups equals the causal treatment effect and the selection bias.
+From this, we can infer that the Causal effect is 3, however we observed a difference in Menas of 3.738236. Due to the fact that treatment assignment depends on the vector X conditional when $D_i = 1$ if individuals with a statistically higher valued vector of X with the residuals is greater than zero, shows that individuals with higher values of the vector X is more likely to be included within the treated groups. Additionally, we note that the vector X increases both groups, the treated group will have a higher result even without being treated. From these results, we can see that the selection dias is not removed by a randomization process.
 
 
 
@@ -209,23 +243,30 @@ $$
 Model2a <- lm(Y~D+X, data = data)
 summary(Model2a)
 ```
- From the results, we see that the estimated value for \tau_i is  smaller than 3, but very close to 3, the Average Treated Effect value we calculated earlier. Conditioning on X has removed the selection bias from D being dependent on X. The Difference in Means has overstated the true effect of the treatment. After controlling for X, the regression uncovers the casual effect along with the residual.
+
+
+From the results, we see that the estimated value for $\tau_i$ is  smaller than 3, but very close to 3, the Average Treated Effect value we calculated earlier. Conditioning on X has removed the selection bias from D being dependent on X. The Difference in Means has overstated the true effect of the treatment. After controlling for X, the regression uncovers the casual effect along with the residual.
  
     (b) Compare the estimate of (\tau) to the true treatment effect of 3.
-    
-From our regression, the coefficient for \tau_i is 2.90330, this is below the value actual Average Treatment Effect of 3 we calculated earlier. The OLS regression almost results in the true treatment effect. This is as a result of including X withing the regression, we controlled for any confounding effect from the selection bias we experienced in the mathematical calculation of the ATE earlier.
+  
+From our regression, the coefficient for $\tau_i$ is 2.90330, this is below the value actual Average Treatment Effect of 3 we calculated earlier. The OLS regression almost results in the true treatment effect. This is as a result of including X withing the regression, we controlled for any confounding effect from the selection bias we experienced in the mathematical calculation of the ATE earlier.
+
 
 3. (**5 pts**) Propensity Score Matching 
     (a) Estimate treatment effects using matching. Search `?matchIt` in the console 
     
 
 ```{r}
-?MatchIt
+
 
 install.packages("MatchIt")
 library(MatchIt)
 psm_model3a <- matchit(D ~ X, data = data, method = "nearest")
 summary(psm_model3a)
+matched_psm_model3a <- match.data(psm_model3a)
+att_psm_model3a <- with(matched_psm_model3a, mean(Y[D==1]) - mean(Y[D==0]))
+att_psm_model3a <-lm(Y~D, data=matched_psm_model3a)
+summary(att_psm_model3a)
 
 
 ```
@@ -235,9 +276,15 @@ summary(psm_model3a)
     
     
 ```{r}
-matched_psm_model3a <- match.data(psm_model3a)
-att_psm_model3a <- with(matched_psm_model3a, mean(Y[D==1]) - mean(Y[D==0]))
-att_psm_model3a
+
+coef_Diff_Expected <-with(data, mean(Y[D==1])-mean(Y[D==1]))["D"]
+
+coef_OLS <- coef(Model2a)["D"]
+
+coef_att <- coef(att_psm_model3a)["D"]
+
+
+c(Naive_Diff=Diff_Expedted, OLS=coef_OLS, ATT_Matched=coef_att)
 ```
 
     
@@ -257,6 +304,7 @@ summary(bias_model)
 
 Visualize and discuss how this unobserved confounder biases the estimated treatment effect.
 
+
 ```{r}
 plot(X, Y, col = ifelse(D==1, "red", "blue"), pch = 16,
      main = "Outcome vs Covariate with Confounding",
@@ -264,3 +312,6 @@ plot(X, Y, col = ifelse(D==1, "red", "blue"), pch = 16,
 legend("topleft", legend = c("Treated", "Untreated"),
        col = c("red", "blue"), pch = 16)
 ```
+
+$U$ is an unobserved variable that impacts on $X_i$ and also $Y_i$. It violates the effect of independence the treatment variable $D_i$ should have on the potential outcomes, $Y_i(1)$ and $Y_i(0)$. Due to this, $U$ will affect the selection bias causing it to not be removed away and end up with two distinctly different groups of treated and untreated with statistically different characteristics. In this instance, the Conditional Independence Assumption does not hold and the variable $U_i$ shows its impact on the two groups with the Treated group biased upwards (overstated) than the Control group, with results contrary to the true causal effect of $D_i$ on the potential outcomes on the sample.
+
